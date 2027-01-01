@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <meta name="description" content="Dream Dots is an independent creative studio for graphic design, video editing, UI/UX and photography.">
+  <title>Dream Dots® — Creative Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+*{box-sizing:border-box}
+:root{--bg:#090b16;--panel:#111426;--panel2:#151a2e;--ink:#f5f5fb;--muted:#9b9db0;--line:rgba(255,255,255,.12);--violet:#8a6bff;--cyan:#00d9e8;--pink:#ff5c9a}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:radial-gradient(ellipse at 75% 8%,rgba(119,83,255,.13),transparent 30%),radial-gradient(ellipse at 10% 55%,rgba(0,217,232,.055),transparent 25%),var(--bg);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+::selection{background:var(--cyan);color:var(--bg)}
+a{color:inherit}.container{width:min(1200px,calc(100% - 72px));margin-inline:auto}
+.progress{position:fixed;z-index:1000;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--violet),var(--cyan))}
+.header{position:sticky;top:0;z-index:100;background:rgba(9,11,22,.82);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font:800 16px Manrope,sans-serif;letter-spacing:1.5px}
+.brand img{width:43px;height:43px;object-fit:contain;filter:invert(1)}
+.brand-light{font-weight:400}.brand small{display:block;margin-top:3px;color:#85889d;font:600 8px "DM Sans";letter-spacing:3px}
+.nav-links{display:flex;align-items:center;gap:34px}.nav-links>a{font-size:12px;color:#b7b8c8;text-decoration:none;transition:color .25s}.nav-links>a:hover{color:var(--cyan)}
+.nav-links .nav-contact{padding:13px 17px;border:1px solid rgba(255,255,255,.25);color:#fff}.nav-contact span{color:var(--cyan);margin-left:18px}
+.menu-toggle{display:none;background:none;border:0;padding:10px}.menu-toggle span{display:block;width:24px;height:1px;background:#fff;margin:6px}
+.hero{min-height:680px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px;padding-top:55px;padding-bottom:65px}
+.eyebrow{display:flex;align-items:center;gap:11px;color:#a8aabd;font-size:9px;font-weight:700;letter-spacing:2.5px}.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px rgba(0,217,232,.7)}
+.hero h1{font:800 clamp(58px,7.2vw,96px)/.98 Manrope,sans-serif;letter-spacing:-6px;margin:30px 0 23px}
+.gradient-text{background:linear-gradient(100deg,#9a7bff 5%,#00d9e8 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-intro{max-width:460px;color:#a7a9bc;font-size:15px;line-height:1.9}
+.hero-actions{display:flex;align-items:center;gap:30px;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;padding:16px 19px;border:0;text-decoration:none;font:700 12px "DM Sans";cursor:pointer;transition:transform .25s,filter .25s}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}.btn-primary{background:linear-gradient(110deg,#8062ff,#4f9bff);color:#fff;box-shadow:0 12px 35px rgba(111,91,255,.23)}.btn span{font-size:17px}.under-link{font-size:12px;text-decoration:none;border-bottom:1px solid #55596b;padding-bottom:8px}.under-link span{color:var(--cyan);margin-left:12px}
+.hero-foot{display:flex;align-items:center;gap:13px;margin-top:65px;color:#777b91;font-size:8px;letter-spacing:2px}.foot-line{width:38px;height:1px;background:var(--cyan)}
+.hero-stage{height:520px;position:relative;display:grid;place-items:center;isolation:isolate}.stage-grid,.about-grid{position:absolute;inset:7%;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:35px 35px;mask-image:radial-gradient(ellipse,#000,transparent 70%)}
+.stage-halo{position:absolute;width:300px;height:300px;border-radius:50%;background:var(--violet);filter:blur(110px);opacity:.28}
+.orbit{position:absolute;border:1px solid rgba(0,217,232,.27);border-radius:50%;transform:rotate(-28deg)}.orbit-a{width:490px;height:290px}.orbit-b{width:400px;height:400px;border-style:dashed;opacity:.55}
+.stage-card{position:absolute;width:310px;height:390px;border:1px solid rgba(255,255,255,.2);border-radius:5px}
+.card-shadow{background:linear-gradient(145deg,#7755ff,#00c8dc);transform:rotate(9deg) translate(20px,5px);padding:20px;color:#0b0c18}.card-shadow>span{font-size:9px;letter-spacing:2px}.shadow-shape{position:absolute;bottom:30px;left:25px;width:190px;height:140px;background:repeating-linear-gradient(120deg,transparent 0 18px,rgba(9,11,22,.8) 19px 23px);clip-path:polygon(0 100%,35% 0,62% 100%,100% 10%,100% 100%)}
+.card-main{z-index:2;background:linear-gradient(145deg,#191c34,#0e1222);transform:rotate(-5deg);padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 90px #0009;border-color:#9b80ff66}
+.card-head,.card-foot{display:flex;justify-content:space-between;align-items:flex-start}.card-head{font-size:8px;letter-spacing:1.5px;color:#b7b8c8}.logo-frame{display:grid;place-items:center;flex:1}.logo-frame img{width:165px;height:165px;object-fit:contain;filter:invert(1)}.card-foot strong{font:800 24px/1.02 Manrope;letter-spacing:-1px}.card-foot span{font-size:8px;line-height:1.7;letter-spacing:1px;color:#a5a8ba}
+.stage-label{position:absolute;z-index:3;padding:12px 15px;background:#171a2e;border:1px solid #ffffff20;font-size:8px;line-height:1.5;letter-spacing:1.5px;box-shadow:0 12px 35px #0008}.stage-label b{color:var(--cyan);font-size:18px;margin-left:8px}.label-one{top:55px;right:0;transform:rotate(5deg)}.label-two{bottom:50px;left:0;transform:rotate(-5deg);color:#b8bad0}
+.stage-sticker{position:absolute;z-index:4;right:0;bottom:112px;background:var(--cyan);color:#0b1020;padding:13px 17px;font:800 16px/1 Manrope;transform:rotate(8deg);box-shadow:0 10px 35px #0008}.stage-sticker i{font-style:normal;color:#fff;-webkit-text-stroke:1px #101426}.stage-counter{position:absolute;right:0;bottom:0;color:#8e90a4;font-size:10px;letter-spacing:2px}.stage-counter span{color:var(--cyan);margin:0 7px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;white-space:nowrap}.marquee-track{display:flex;align-items:center;gap:35px;width:max-content;animation:marquee 32s linear infinite}.marquee span{font:700 11px Manrope;letter-spacing:2px}.marquee b{font-size:17px;color:var(--pink)}@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding-top:125px;padding-bottom:125px}.section-top{display:flex;justify-content:space-between;align-items:flex-end;gap:45px;margin-bottom:55px}.section-top h2{font:800 clamp(42px,5vw,64px)/1.05 Manrope;letter-spacing:-3px;margin:20px 0 0}.dim{color:#6f7288}.section-top>p{max-width:350px;color:#999caf;font-size:13px;line-height:1.9;margin:0 0 5px}
+.services{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.service{position:relative;min-height:335px;padding:24px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .3s,transform .3s}.service:hover{background:linear-gradient(145deg,#191832,#111a2b);transform:translateY(-5px)}.service-top{display:flex;justify-content:space-between;color:#888ba1;font-size:8px;letter-spacing:1.4px}.service-symbol{color:var(--cyan);font-size:25px}.service-symbol.pink{color:var(--pink)}.service h3{font:800 30px/1.04 Manrope;letter-spacing:-1.5px;margin:42px 0 15px}.service p{font-size:11px;line-height:1.85;color:#a0a2b5;max-width:235px}.service-bottom{position:absolute;bottom:23px;left:22px;right:22px;color:#777b91;font-size:9px}.service-bottom span{float:right;color:var(--cyan);font-size:14px}
+.work-section,.process-section{background:linear-gradient(180deg,#101323,#0d1020);padding:120px 0}.work-filters{display:flex;gap:10px;flex-wrap:wrap;margin:-15px 0 32px}.filter{border:1px solid #ffffff20;background:transparent;color:#a8aabd;padding:9px 14px;font:600 10px "DM Sans";cursor:pointer;transition:.2s}.filter:hover,.filter.active{background:#e9eaff;color:#111426;border-color:#e9eaff}.filter span{font-size:8px;margin-left:8px;opacity:.65}
+.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px 24px}.project-large{grid-column:span 2}.project-art{height:335px;position:relative;overflow:hidden;border:1px solid #ffffff17}.project-large .project-art{height:420px}.art-topline{position:absolute;top:20px;left:22px;z-index:2;font-size:8px;letter-spacing:2px;color:#d1d2df}.art-brand{display:grid;place-items:center;background:radial-gradient(circle at 70% 25%,#b9aaff,transparent 30%),linear-gradient(135deg,#7051ed,#342b72 75%);color:#0d1020}.brand-composition{width:75%;height:68%;border:1px solid #14152a;display:flex;align-items:center;justify-content:center;position:relative}.brand-composition span{font:800 clamp(50px,7vw,90px)/.83 Manrope;letter-spacing:-6px}.brand-composition i{font-style:normal;color:transparent;-webkit-text-stroke:1.3px #fff}.brand-composition b{position:absolute;right:15px;bottom:13px;font-size:8px;line-height:1.5;letter-spacing:1.5px}.art-index{position:absolute;right:22px;top:20px;font-size:8px;letter-spacing:2px}
+.art-motion{background:radial-gradient(circle at 68% 42%,#613c82,#17162c 55%,#090b16)}.motion-rings{position:absolute;width:280px;height:280px;border:1px solid #ff5c9a88;border-radius:50%;right:10%;top:10%;box-shadow:0 0 0 30px #ff5c9a0d,0 0 0 60px #ff5c9a08}.motion-copy{position:absolute;left:35px;bottom:28px;font:800 58px/.78 Manrope;letter-spacing:-4px}.motion-copy i{font-style:normal;color:transparent;-webkit-text-stroke:1px var(--pink)}.play-mark{position:absolute;right:18%;top:42%;width:65px;height:65px;border:1px solid var(--pink);border-radius:50%;display:grid;place-items:center;color:var(--pink);padding-left:4px}
+.art-digital{display:grid;place-items:center;background:linear-gradient(135deg,#12333e,#17172e)}.browser{width:68%;height:75%;background:#e8eaf0;color:#121629;box-shadow:15px 18px 0 rgba(0,217,232,.2);transform:rotate(-3deg)}.browser-bar{height:30px;background:#d5d8e1;display:flex;align-items:center;gap:5px;padding:0 12px}.browser-bar i{width:6px;height:6px;border-radius:50%;background:#999}.browser-bar span{margin-left:12px;font-size:7px;color:#555}.browser-body{padding:25px 28px}.browser-body small{font-size:7px;letter-spacing:1.5px;color:#606579}.browser-body strong{display:block;font:800 clamp(25px,3.3vw,43px)/.98 Manrope;letter-spacing:-2px;margin-top:13px}.browser-body em{font-style:normal;color:#6554db}.browser-line{height:5px;width:78%;background:#c5c8d3;margin-top:18px}.browser-line.short{width:48%;margin-top:7px}.browser-pill{display:inline-block;background:#6554db;color:#fff;padding:8px 12px;font-size:7px;letter-spacing:1px;margin-top:18px}
+.art-photo{background:linear-gradient(140deg,#d5b48a,#566b72 58%,#20293b)}.photo-sun{position:absolute;width:180px;height:180px;border-radius:50%;background:#f5d49d;filter:blur(1px);right:12%;top:13%;opacity:.8}.photo-frame{position:absolute;left:13%;bottom:0;width:60%;height:75%;border:1px solid #fff9;background:linear-gradient(160deg,transparent 20%,rgba(10,17,28,.75));padding:28px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 0 0 10px #ffffff12}.photo-frame span{font:800 42px/.85 Manrope;letter-spacing:-2px}.photo-frame i{font-style:normal;color:#00d9e8}.photo-frame b{font-size:7px;letter-spacing:1.4px;margin-top:20px;color:#ddd}
+.project-info{display:flex;justify-content:space-between;align-items:flex-start;padding-top:16px}.project-info span{font-size:8px;letter-spacing:1.5px;color:#85899f}.project-info h3{font:700 17px Manrope;margin:7px 0 0}.project-info>b{color:var(--cyan);font-size:10px}.project.hidden{display:none}.portfolio-note{font-size:10px;color:#777b91;margin-top:35px}.portfolio-note span{color:var(--cyan);margin-right:7px}
+.about-section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:90px;padding-top:130px;padding-bottom:130px}.about-visual{height:440px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at center,rgba(126,94,255,.14),transparent 58%)}.about-visual img{z-index:2;width:175px;height:175px;object-fit:contain;filter:invert(1)}.about-circle{position:absolute;border:1px solid #ffffff28;border-radius:50%;width:330px;height:330px}.circle-one:before,.circle-one:after{content:"";position:absolute;inset:24px;border:1px dashed #00d9e855;border-radius:50%}.circle-one:after{inset:65px;border-style:solid;border-color:#9b7cff55}.circle-two{width:410px;height:190px;transform:rotate(-32deg);border-color:#ff5c9a44}.vertical-note{position:absolute;left:5px;bottom:20px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:7px;letter-spacing:2px;color:#777b91}.about-stamp{position:absolute;right:8%;top:12%;border:1px solid var(--cyan);border-radius:50%;width:53px;height:53px;display:grid;place-content:center;text-align:center;color:var(--cyan);font:700 11px/1.1 Manrope;transform:rotate(12deg)}
+.about-copy h2{font:800 clamp(42px,5vw,62px)/1.04 Manrope;letter-spacing:-3px;margin:22px 0}.about-copy p{font-size:12px;line-height:2;color:#a3a5b7;max-width:500px}.about-copy .under-link{display:inline-block;margin-top:22px}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:15px}.process{padding:25px 25px 10px 0;border-right:1px solid var(--line);min-height:205px}.process:not(:first-child){padding-left:25px}.process>span{font-size:10px;letter-spacing:2px;color:var(--cyan)}.process-line{width:100%;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);margin:28px 0}.process h3{font:700 18px Manrope;margin:0 0 10px}.process p{max-width:210px;color:#999caf;font-size:11px;line-height:1.8}
+.contact-section{padding-top:110px;padding-bottom:110px}.contact-panel{position:relative;overflow:hidden;padding:68px 8%;background:linear-gradient(115deg,#7554ee,#4b4aa7 60%,#174a6b);min-height:530px}.contact-panel .eyebrow{color:#e9e6ff}.contact-panel h2{position:relative;z-index:1;font:800 clamp(48px,6vw,78px)/.98 Manrope;letter-spacing:-4px;margin:25px 0 18px}.contact-panel h2 span{color:transparent;-webkit-text-stroke:1.5px #fff}.contact-panel>p{position:relative;z-index:1;color:#e4e3ff;font-size:12px}.contact-decoration{position:absolute;right:7%;top:-100px;width:420px;height:420px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05}.contact-decoration:after{content:"";position:absolute;inset:90px;border:1px dashed #ffffff55;border-radius:50%}
+.contact-form{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:590px;margin-top:28px}.contact-form input,.contact-form textarea{width:100%;border:1px solid #ffffff55;background:rgba(15,17,40,.2);padding:13px 14px;color:#fff;font:11px "DM Sans";outline:none;border-radius:0}.contact-form input::placeholder,.contact-form textarea::placeholder{color:#e0dcff}.contact-form input:focus,.contact-form textarea:focus{border-color:var(--cyan)}.contact-form textarea{grid-column:span 2;resize:vertical}.btn-dark{background:#0b1020;color:#fff;justify-self:start}.form-note{display:block;position:relative;z-index:2;margin-top:13px;color:#e0dcff;font-size:9px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.footer{border-top:1px solid var(--line);background:#080a13}.footer-main{min-height:115px;display:flex;align-items:center;justify-content:space-between}.footer-main>p{font:600 14px Manrope;color:#a2a4b5}.back-top{font-size:9px;letter-spacing:1.5px;text-decoration:none;color:#a2a4b5}.back-top:hover{color:var(--cyan)}.footer-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid #ffffff12;padding:20px 0 25px;color:#73768b;font-size:8px;letter-spacing:1.4px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:950px){.container{width:min(100% - 48px,760px)}.hero{grid-template-columns:1fr;padding-top:75px}.hero-stage{height:480px}.services{grid-template-columns:repeat(2,1fr)}.section-top{align-items:flex-start;flex-direction:column;gap:20px}.section-top>p{max-width:520px}.about-section{gap:35px}.about-visual{height:350px}.about-circle{width:270px;height:270px}.circle-two{width:340px;height:160px}.process-grid{grid-template-columns:repeat(2,1fr)}.process:nth-child(3){padding-left:0;border-top:1px solid var(--line)}.process:nth-child(4){border-top:1px solid var(--line)}.nav-links{gap:19px}}
+@media(max-width:640px){.container{width:calc(100% - 38px)}.nav{height:70px}.brand img{width:36px;height:36px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#101426;padding:23px 22px 28px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:22px}.nav-links.open{display:flex}.nav-links .nav-contact{text-align:center}.hero{padding-top:55px;padding-bottom:35px;gap:0}.hero h1{font-size:58px;letter-spacing:-4px}.hero-intro{font-size:13px}.hero-actions{gap:20px;flex-wrap:wrap}.hero-foot{margin-top:43px;font-size:7px}.hero-stage{height:390px;transform:scale(.88);transform-origin:top center;margin-bottom:-42px}.stage-card{width:270px;height:340px}.orbit-a{width:390px;height:240px}.orbit-b{width:330px;height:330px}.label-one{right:-8px;top:38px}.label-two{left:-8px;bottom:24px}.stage-sticker{right:-8px;bottom:95px}.section{padding-top:85px;padding-bottom:85px}.section-top{margin-bottom:35px}.section-top h2,.about-copy h2{font-size:42px;letter-spacing:-2px}.services{grid-template-columns:1fr}.service{min-height:270px}.service h3{margin-top:30px}.work-section,.process-section{padding:85px 0}.portfolio-grid{grid-template-columns:1fr;gap:30px}.project-large{grid-column:auto}.project-art,.project-large .project-art{height:290px}.brand-composition span{font-size:54px;letter-spacing:-4px}.motion-copy{font-size:48px}.browser{width:76%}.browser-body{padding:18px}.browser-body strong{font-size:31px}.photo-frame{left:10%;width:68%;padding:20px}.photo-frame span{font-size:36px}.about-section{grid-template-columns:1fr;gap:25px;padding-top:85px;padding-bottom:85px}.about-visual{height:300px}.about-circle{width:245px;height:245px}.circle-two{width:300px;height:140px}.about-visual img{width:140px;height:140px}.about-copy{padding-top:12px}.process-grid{grid-template-columns:1fr 1fr}.process{min-height:190px;padding:20px 12px 20px 0}.process:not(:first-child){padding-left:12px}.process:nth-child(3){padding-left:0}.process-line{margin:20px 0}.contact-section{padding-top:65px;padding-bottom:65px}.contact-panel{padding:45px 24px;min-height:540px}.contact-panel h2{font-size:49px;letter-spacing:-3px}.contact-decoration{right:-250px;opacity:.6}.contact-form{grid-template-columns:1fr}.contact-form textarea{grid-column:auto}.footer-main{padding:27px 0;gap:20px;flex-wrap:wrap}.footer-main>p{order:3;width:100%;margin:0}.footer-bottom{flex-direction:column;line-height:1.7}.marquee-track{gap:25px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Creative upgrade */
+.hero{position:relative}.hero>:not(.dot-field){position:relative;z-index:1}
+.dot-field{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.logo-frame{position:relative;min-height:0}
+.user-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:5}
+.logo-frame img.user-media,.about-visual img.user-media{width:100%;height:100%;max-width:none;filter:none}
+.colour-logo img[alt]:not(.user-media){filter:none!important}
+.project-art{cursor:zoom-in;transition:clip-path .35s}
+.project-art:hover,.project-art:focus-visible{clip-path:polygon(0 0,calc(100% - 38px) 0,100% 38px,100% 100%,0 100%)}
+.viewer{width:min(960px,92vw);padding:18px;background:#111426;color:#f5f5fb;border:1px solid #ffffff30}
+.viewer::backdrop{background:rgba(5,6,14,.9)}
+.viewer .project-art{height:min(60vh,520px);cursor:default;clip-path:none}
+.viewer .user-media{object-fit:contain}
+.viewer button{display:block;margin:0 0 12px auto;background:none;color:inherit;border:1px solid #ffffff40;padding:8px 14px;cursor:pointer}
+
+
+/* PORTFOLIO MEDIA — editable project images/videos + cinematic preview */
+.portfolio-grid .project { min-width: 0; }
+.portfolio-grid .project-art {
+  isolation: isolate;
+  background-color: #101522;
+  background-size: cover;
+  background-position: center;
+  border-radius: 3px;
+  cursor: zoom-in;
+  transform: translateZ(0);
+}
+.portfolio-grid .project-art::after {
+  content: "VIEW PROJECT  ↗";
+  position: absolute;
+  z-index: 7;
+  right: 18px;
+  bottom: 17px;
+  padding: 10px 13px;
+  color: #fff;
+  background: rgba(7, 10, 20, .72);
+  border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(12px);
+  font: 700 9px "DM Sans", sans-serif;
+  letter-spacing: 1.5px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+.portfolio-grid .project-art:hover::after,
+.portfolio-grid .project-art:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+.portfolio-grid .project-art .user-media {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .5s ease;
+}
+.portfolio-grid .project-art:hover .user-media {
+  transform: scale(1.045);
+  filter: saturate(1.08);
+}
+.portfolio-grid .project-art:has(.user-media) > :not(.user-media) {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.portfolio-grid .project-art:has(.user-media):hover > :not(.user-media) {
+  opacity: .18;
+}
+
+/* Large-screen project viewer */
+.viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(14px, 2.5vw, 34px);
+  border: 0;
+  border-radius: 0;
+  background: #070a12;
+  color: #f7f8ff;
+  overflow: auto;
+}
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer::backdrop { background: #03050b; }
+.viewer .viewer-close {
+  position: fixed;
+  z-index: 20;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  margin: 0;
+  min-width: 84px;
+  border-radius: 30px;
+  padding: 11px 17px;
+  background: rgba(20,25,40,.82);
+  border: 1px solid rgba(255,255,255,.24);
+  backdrop-filter: blur(14px);
+  font: 600 11px "DM Sans", sans-serif;
+}
+.viewer .viewer-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 36px 0 12px;
+}
+.viewer .project-art {
+  width: min(100%, 1600px);
+  height: min(100%, 88vh);
+  min-height: 250px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  cursor: default;
+  clip-path: none !important;
+  overflow: hidden;
+}
+.viewer .project-art .user-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: #070a12;
+  transform: none !important;
+  filter: none !important;
+}
+.viewer .project-art:has(.user-media) > :not(.user-media) { display: none; }
+.viewer .project-art::after { display: none; }
+.viewer h3 {
+  flex: 0 0 auto;
+  text-align: center;
+  margin: 8px 0 2px;
+  font: 700 clamp(16px, 2vw, 23px) Manrope, sans-serif;
+  letter-spacing: -.5px;
+}
+.viewer .viewer-hint {
+  text-align: center;
+  margin: 0 0 4px;
+  color: #9299ad;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+@media (max-width: 640px) {
+  .portfolio-grid .project-art::after { opacity: 1; transform: none; }
+  .viewer { padding: 12px; }
+  .viewer .viewer-stage { padding-top: 48px; }
+  .viewer .project-art { height: 100%; min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-grid .project-art .user-media,
+  .portfolio-grid .project-art::after { transition: none; }
+}
+
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <header class="header" id="home">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Dream Dots home">
+        <img src="assets/dreamdots-mark.png" alt="">
+        <span>DREAM<span class="brand-light">DOTS</span><small>CREATIVE STUDIO</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a><a href="#work">Portfolio</a><a href="#about">Studio</a><a href="#process">Process</a>
+        <a class="nav-contact" href="#contact">Start a project <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-content reveal">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> INDEPENDENT MULTIDISCIPLINARY STUDIO</div>
+        <h1>Make your<br>ideas <span class="gradient-text">matter.</span></h1>
+        <p class="hero-intro">We turn bold ideas into meaningful visuals, engaging stories and digital experiences people remember.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">Explore our work <span>↗</span></a>
+          <a class="under-link" href="#services">What we do <span>↓</span></a>
+        </div>
+        <div class="hero-foot"><span class="foot-line"></span><span>DESIGN&nbsp; / &nbsp;MOTION&nbsp; / &nbsp;DIGITAL&nbsp; / &nbsp;IMAGE</span></div>
+      </div>
+
+      <div class="hero-stage reveal" aria-label="Dream Dots creative visual">
+        <div class="stage-grid"></div><div class="stage-halo"></div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="stage-label label-one">CREATIVE<br>ENERGY <b>✳</b></div>
+        <div class="stage-label label-two">IDEAS IN<br>PROGRESS / 01</div>
+        <div class="stage-card card-shadow"><span>DD® — VISUAL LAB</span><div class="shadow-shape"></div></div>
+        <div class="stage-card card-main">
+          <div class="card-head"><span>DREAM DOTS®</span><span>CREATIVE STUDIO</span></div>
+          <div class="logo-frame"><img src="assets/dreamdots-mark.png" alt="Dream Dots symbol"></div>
+          <div class="card-foot"><strong>THINK IT.<br>MAKE IT.</strong><span>IDEAS HAVE<br>NO LIMITS ↗</span></div>
+        </div>
+        <div class="stage-sticker">MAKE<br><i>WAVES.</i></div>
+        <div class="stage-counter">01 <span>—</span> 04</div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-label="Creative services"><div class="marquee-track">
+      <span>GRAPHIC DESIGN</span><b>✳</b><span>VIDEO EDITING</span><b>✳</b><span>UI / UX DESIGN</span><b>✳</b><span>PHOTOGRAPHY</span><b>✳</b><span>CREATIVE DIRECTION</span><b>✳</b>
+      <span>GRAPHIC DESIGN</span><b>✳</b><span>VIDEO EDITING</span><b>✳</b><span>UI / UX DESIGN</span><b>✳</b><span>PHOTOGRAPHY</span><b>✳</b><span>CREATIVE DIRECTION</span><b>✳</b>
+    </div></div>
+
+    <section class="section container" id="services">
+      <div class="section-top reveal"><div><div class="eyebrow"><span class="eyebrow-dot"></span> WHAT WE DO</div><h2>Creative services.<br><span class="dim">One connected vision.</span></h2></div><p>Different disciplines, one creative mindset. We bring the right skills together to make your next idea stand out.</p></div>
+      <div class="services">
+        <article class="service reveal"><div class="service-top"><span>01 / VISUAL IDENTITY</span><span class="service-symbol">✳</span></div><h3>Graphic<br>Design</h3><p>Distinctive visual identities and thoughtful design that help brands look confident and feel unforgettable.</p><div class="service-bottom">Branding · Posters · Social · Print <span>↗</span></div></article>
+        <article class="service reveal"><div class="service-top"><span>02 / STORY & MOTION</span><span class="service-symbol pink">▶</span></div><h3>Video<br>Editing</h3><p>From fast-paced reels to polished event films, we shape footage into stories worth watching.</p><div class="service-bottom">Reels · Promos · Events · Films <span>↗</span></div></article>
+        <article class="service reveal"><div class="service-top"><span>03 / DIGITAL PRODUCT</span><span class="service-symbol">⌘</span></div><h3>UI / UX<br>Design</h3><p>Useful, intuitive interfaces that make every click feel clear, natural and purposeful.</p><div class="service-bottom">Websites · Apps · Prototypes <span>↗</span></div></article>
+        <article class="service reveal"><div class="service-top"><span>04 / VISUAL STORIES</span><span class="service-symbol pink">◎</span></div><h3>Photo-<br>graphy</h3><p>Carefully composed images that capture the character of people, products and moments.</p><div class="service-bottom">Events · Portraits · Products <span>↗</span></div></article>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="container">
+        <div class="section-top reveal"><div><div class="eyebrow"><span class="eyebrow-dot"></span> SELECTED CREATIONS</div><h2>Ideas, brought<br><span class="dim">to life.</span></h2></div><p>A glimpse into the kind of visual worlds we love to create. Replace these concept pieces with your own completed projects.</p></div>
+        <div class="work-filters reveal" role="group" aria-label="Filter projects">
+          <button class="filter active" data-filter="all">All work <span>04</span></button>
+          <button class="filter" data-filter="branding">Branding</button>
+          <button class="filter" data-filter="graphic">Graphic</button>
+          <button class="filter" data-filter="motion">Motion</button>
+          <button class="filter" data-filter="digital">Digital</button>
+          <button class="filter" data-filter="photo">Photography</button>
+          <button class="filter" data-filter="ai">AI</button>
+        </div>
+        <div class="portfolio-grid">
+          <article class="project project-large reveal" data-category="branding">
+            <div class="project-art art-brand"><div class="art-topline">IDENTITY STUDY / 001</div><div class="brand-composition"><span>BE<br><i>BOLD.</i></span><b>BUILD A BRAND<br>THAT STAYS.</b></div><div class="art-index">DD—01</div></div>
+            <div class="project-info"><div><span>BRANDING & IDENTITY</span><h3>Brand worlds</h3></div><b>01 ↗</b></div>
+          </article>
+          <article class="project reveal" data-category="motion">
+            <div class="project-art art-motion"><div class="art-topline">MOTION STUDY / 002</div><div class="motion-rings"></div><div class="motion-copy">MOVE<br><i>THE</i><br>STORY.</div><div class="play-mark">▶</div></div>
+            <div class="project-info"><div><span>Valentine’s Day – Video Editing</br>
+Proud to be part of this Valentine’s Day project with Vividra Media. Worked as the Video Editor, bringing emotions and storytelling to life through creative visuals and cinematic editing</span><h3>Editing</h3></div><b>02 ↗</b></div>
+          </article>
+          <article class="project reveal" data-category="digital">
+            <div class="project-art art-digital"><div class="art-topline">DIGITAL STUDY / 003</div><div class="browser"><div class="browser-bar"><i></i><i></i><i></i><span>dreamdots.studio</span></div><div class="browser-body"><small>DESIGN FOR WHAT'S NEXT</small><strong>Make room<br>for <em>better.</em></strong><div class="browser-line"></div><div class="browser-line short"></div><div class="browser-pill">DISCOVER ↗</div></div></div></div>
+            <div class="project-info"><div><span>Visit LK – UI/UX Design<br>
+
+Designed a modern and user-friendly travel experience, making it easier to explore Sri Lanka through intuitive UI/UX design. 🇱🇰</span><h3>Digital experiences</h3></div><b>03 ↗</b></div>
+          </article>
+          <article class="project reveal" data-category="photo">
+            <div class="project-art art-photo"><div class="art-topline">IMAGE STUDY / 004</div><div class="photo-sun"></div><div class="photo-frame"><span>FRAME<br>YOUR<br><i>WORLD.</i></span><b>CAPTURE THE FEELING / 04</b></div></div>
+            <div class="project-info"><div><span>Creative photo album design</span><h3>edit</h3></div><b>04 ↗</b></div>
+          </article>
+          <article class="project reveal" data-category="graphic">
+            <div class="project-art art-photo"><div class="art-topline">IMAGE STUDY / 005</div><div class="photo-sun"></div><div class="photo-frame"><span>FRAME<br>YOUR<br><i>WORLD.</i></span><b>CAPTURE THE FEELING / 05</b></div></div>
+            <div class="project-info"><div><span>Digitel Printing</span><h3>MNM Sticker Shop</h3></div><b>05 ↗</b></div>
+          </article>
+
+          <article class="project reveal" data-category="graphic">
+            <div class="project-art art-photo"><div class="art-topline">IMAGE STUDY / 006</div><div class="photo-sun"></div><div class="photo-frame"><span>FRAME<br>YOUR<br><i>WORLD.</i></span><b>CAPTURE THE FEELING / 06</b></div></div>
+            <div class="project-info"><div><span>Digitel Printing</span><h3>FZ College</h3></div><b>06 ↗</b></div>
+          </article>
+
+          
+          <article class="project reveal" data-category="graphic">
+            <div class="project-art art-photo"><div class="art-topline">IMAGE STUDY / 007</div><div class="photo-sun"></div><div class="photo-frame"><span>FRAME<br>YOUR<br><i>WORLD.</i></span><b>CAPTURE THE FEELING / 07</b></div></div>
+            <div class="project-info"><div><span>Digitel Printing</span><h3>Life Lab Banner</h3></div><b>07 ↗</b></div>
+          </article>
+
+          <article class="project reveal" data-category="ai">
+            <div class="project-art art-photo"><div class="art-topline">IMAGE STUDY / 008</div><div class="photo-sun"></div><div class="photo-frame"><span>FRAME<br>YOUR<br><i>WORLD.</i></span><b>CAPTURE THE FEELING / 08</b></div></div>
+            <div class="project-info"><div><span>AI Video Edit</span><h3>APECK Academy </h3></div><b>08 ↗</b></div>
+          </article>
+
+        </div>
+        <p class="portfolio-note"><span>✳</span> These are original portfolio concept visuals.</p>
+      </div>
+    </section>
+
+    <section class="about-section container" id="about">
+      <div class="about-visual reveal"><div class="about-grid"></div><div class="about-circle circle-one"></div><div class="about-circle circle-two"></div><img src="assets/dreamdots-mark.png" alt="Dream Dots logo"><span class="vertical-note">CURIOUS BY NATURE · CREATIVE BY DESIGN</span><b class="about-stamp">DD<br>®</b></div>
+      <div class="about-copy reveal"><div class="eyebrow"><span class="eyebrow-dot"></span> INSIDE THE STUDIO</div><h2>We believe<br>in the power of<br><span class="gradient-text">a good idea.</span></h2><p>Dream Dots is a creative multimedia studio built around curiosity, craft and imagination. We combine graphic design, video editing, UI/UX and photography to create a consistent visual experience from the first concept to the final delivery.</p><p>We care about the details, enjoy exploring new directions and believe the best work happens when creativity has a clear purpose.</p><a class="under-link" href="#contact">Let’s make something together <span>↗</span></a></div>
+    </section>
+
+    <section class="process-section" id="process"><div class="container"><div class="section-top reveal"><div><div class="eyebrow"><span class="eyebrow-dot"></span> THE WAY WE WORK</div><h2>Good work is<br><span class="dim">never accidental.</span></h2></div><p>A simple and collaborative process keeps every project moving in the right direction.</p></div>
+      <div class="process-grid">
+        <article class="process reveal"><span>01</span><div class="process-line"></div><h3>Discover</h3><p>We get to know your idea, audience, goals and the challenge to solve.</p></article>
+        <article class="process reveal"><span>02</span><div class="process-line"></div><h3>Define</h3><p>We shape the direction, build a plan and agree on what success looks like.</p></article>
+        <article class="process reveal"><span>03</span><div class="process-line"></div><h3>Create</h3><p>We design, edit, test and refine until every detail feels right.</p></article>
+        <article class="process reveal"><span>04</span><div class="process-line"></div><h3>Deliver</h3><p>Your finished work is prepared and ready to make its mark.</p></article>
+      </div>
+    </div></section>
+
+    <section class="contact-section container" id="contact">
+      <div class="contact-panel reveal"><div class="contact-decoration"></div><div class="eyebrow"><span class="eyebrow-dot"></span> HAVE SOMETHING IN MIND?</div><h2>Let’s create<br><span>what’s next.</span></h2><p>Have a project, a question or just an idea you want to explore? We’d love to hear from you.</p>
+        <form class="contact-form" id="contactForm">
+          <label class="sr-only" for="projectName">Your name</label><input id="projectName" name="name" placeholder="Your name" required>
+          <label class="sr-only" for="projectEmail">Your email</label><input id="projectEmail" name="email" type="email" placeholder="Your email address" required>
+          <label class="sr-only" for="projectMessage">Tell us about your project</label><textarea id="projectMessage" name="message" rows="3" placeholder="Tell us a little about your project..." required></textarea>
+          <button class="btn btn-dark" type="submit">Send an enquiry <span>↗</span></button>
+        </form>
+        <small class="form-note">Your email app will open with your enquiry ready to send. Set your studio email in <b>config.js</b>.</small>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-main">
+    <a class="brand" href="#home"><img src="assets/dreamdots-mark.png" alt=""><span>DREAM<span class="brand-light">DOTS</span><small>CREATIVE STUDIO</small></span></a>
+    <p>Ideas deserve to be seen.</p><a class="back-top" href="#home">BACK TO TOP ↑</a>
+  </div><div class="container footer-bottom"><span>© <span id="year"></span> DREAM DOTS®. ALL RIGHTS RESERVED.</span><span>MADE WITH CURIOSITY & INTENTION.</span></div></footer>
+  <script>
+    // WEBSITE SETTINGS: change your email and image filenames here.
+    window.SITE = {
+      email: "sirajsiyas2004@gmail.com", logo: "", invertLogo: false,
+      hero: "", about: "", work1: "", work2: "", work3: "",
+      work4: "", work5: "", work6: "",
+      title1: "Brand worlds", title2: "Stories in motion",
+      title3: "Digital experiences", title4: "Visual moments"
+    };
+  </script>
+  <script>
+// Dream Dots website interactions
+// Set your email in config.js
+const DREAM_DOTS_EMAIL = (window.SITE && window.SITE.email) || "sirajsiyas2004@gmail.com";
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open menu");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Scroll progress indicator
+const progress = document.getElementById("progress");
+window.addEventListener("scroll", () => {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
+}, { passive: true });
+
+// Reveal sections as they enter the viewport
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+}
+
+// Portfolio category filters
+const filterButtons = document.querySelectorAll(".filter");
+const projects = document.querySelectorAll(".project");
+filterButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    const category = button.dataset.filter;
+    projects.forEach(project => {
+      const show = category === "all" || project.dataset.category === category;
+      project.classList.toggle("hidden", !show);
+    });
+  });
+});
+
+// Contact form: prepares an email in the visitor's default email application.
+document.getElementById("contactForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const form = new FormData(event.currentTarget);
+  const name = String(form.get("name") || "").trim();
+  const email = String(form.get("email") || "").trim();
+  const message = String(form.get("message") || "").trim();
+  const subject = encodeURIComponent(`Project enquiry from ${name}`);
+  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nProject details:\n${message}`);
+  window.location.href = `mailto:${DREAM_DOTS_EMAIL}?subject=${subject}&body=${body}`;
+});
+
+  </script>
+  <script>
+// Applies config.js, then adds the "connect the dots" hero and project viewer.
+(() => {
+  const S = window.SITE || {};
+  const isVideo = s => /\.(mp4|webm)$/i.test(s);
+  const media = src => {
+    const el = document.createElement(isVideo(src) ? "video" : "img");
+    if (isVideo(src)) Object.assign(el, { muted: true, defaultMuted: true, loop: true, autoplay: true, playsInline: true });
+    else el.alt = "";
+    el.src = src; el.className = "user-media";
+    return el;
+  };
+  // Finds your file in assets/ by its name (hero.jpg, work1.mp4 and so on).
+  // A file name typed in config.js is used first. If nothing is found, the artwork stays.
+  const images = ["jpg", "jpeg", "png", "webp", "gif", "svg"];
+  const find = (slot, types, done) => {
+    const list = types.map(t => `assets/${slot}.${t}`);
+    if (S[slot]) list.unshift(S[slot]);
+    const next = () => {
+      const src = list.shift();
+      if (!src) return;
+      const el = media(src);
+      if (isVideo(src)) el.onloadeddata = () => done(el);
+      else el.onload = () => done(el);
+      el.onerror = next;
+    };
+    next();
+  };
+  const fill = (box, slot, types = images) => {
+    if (box) find(slot, types, el => { box.appendChild(el); if (el.play) el.play().catch(() => {}); });
+  };
+
+  find("logo", images, el => {
+    document.querySelectorAll('img[src*="dreamdots-mark"]').forEach(i => i.src = el.getAttribute("src"));
+    if (S.invertLogo !== true) document.body.classList.add("colour-logo");
+  });
+  fill(document.querySelector(".logo-frame"), "hero");
+  fill(document.querySelector(".about-visual"), "about");
+
+  // Full-screen portfolio viewer: click/tap a project to open it large.
+  const viewer = document.createElement("dialog");
+  viewer.className = "viewer";
+  viewer.setAttribute("aria-label", "Project preview");
+  viewer.innerHTML = `
+    <button class="viewer-close" type="button" aria-label="Close project preview">Close ✕</button>
+    <div class="viewer-stage"></div>
+    <h3></h3>
+    <p class="viewer-hint">PRESS ESC OR CLOSE TO RETURN TO PORTFOLIO</p>`;
+  document.body.appendChild(viewer);
+
+  const closeViewer = () => {
+    viewer.querySelectorAll("video").forEach(v => v.pause());
+    viewer.close();
+  };
+  viewer.querySelector(".viewer-close").onclick = closeViewer;
+  viewer.addEventListener("click", e => {
+    if (e.target === viewer) closeViewer();
+  });
+  viewer.addEventListener("close", () => {
+    viewer.querySelector(".viewer-stage").replaceChildren();
+  });
+
+  document.querySelectorAll(".project").forEach((p, i) => {
+    const n = i + 1, art = p.querySelector(".project-art"), h = p.querySelector("h3");
+    if (S["title" + n]) h.textContent = S["title" + n];
+    fill(art, "work" + n, [...images, "mp4", "webm"]);
+    art.tabIndex = 0;
+    art.setAttribute("role", "button");
+    art.setAttribute("aria-label", "Open full-screen preview: " + h.textContent);
+    const open = () => {
+      const copy = art.cloneNode(true);
+      copy.removeAttribute("tabindex");
+      copy.removeAttribute("role");
+      const stage = viewer.querySelector(".viewer-stage");
+      stage.replaceChildren(copy);
+      const video = copy.querySelector("video");
+      if (video) {
+        video.muted = true;
+        video.controls = true;
+        video.autoplay = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.play().catch(() => {});
+      }
+      viewer.querySelector("h3").textContent = h.textContent;
+      if (!viewer.open) viewer.showModal();
+    };
+    art.addEventListener("click", open);
+    art.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+
+  // Signature effect: dots that connect to each other and to your pointer.
+  const hero = document.querySelector(".hero");
+  const canvas = document.createElement("canvas");
+  canvas.className = "dot-field"; canvas.setAttribute("aria-hidden", "true");
+  hero.prepend(canvas);
+  const ctx = canvas.getContext("2d");
+  const colours = ["#8a6bff", "#00d9e8", "#ff5c9a"];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w, h, dots = [], mouse = null;
+  const dot = (x = Math.random() * w, y = Math.random() * h) => ({
+    x, y, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35,
+    c: colours[Math.floor(Math.random() * 3)] });
+  const link = (a, b, max) => {
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    if (d > max) return;
+    ctx.globalAlpha = (1 - d / max) * .5; ctx.strokeStyle = a.c;
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, w, h);
+    dots.forEach((a, i) => {
+      if (!still) { a.x += a.vx; a.y += a.vy; }
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+      for (let j = i + 1; j < dots.length; j++) link(a, dots[j], 100);
+      if (mouse) link(a, mouse, 190);
+      ctx.globalAlpha = .8; ctx.fillStyle = a.c;
+      ctx.beginPath(); ctx.arc(a.x, a.y, 2.2, 0, 7); ctx.fill();
+    });
+    if (!still) requestAnimationFrame(draw);
+  };
+  const size = () => {
+    w = canvas.width = hero.clientWidth; h = canvas.height = hero.clientHeight;
+    dots = Array.from({ length: w < 640 ? 30 : 65 }, () => dot());
+    if (still) draw();
+  };
+  const point = e => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  hero.addEventListener("pointermove", e => mouse = point(e));
+  hero.addEventListener("pointerleave", () => mouse = null);
+  hero.addEventListener("click", e => {
+    if (e.target.closest("a")) return;
+    const p = point(e); dots.push(dot(p.x, p.y));
+    if (dots.length > 100) dots.shift();
+    if (still) draw();
+  });
+  addEventListener("resize", size);
+  size();
+  if (!still) draw();
+})();
+
+  </script>
+</body>
+</html>
