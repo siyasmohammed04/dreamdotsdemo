@@ -283,9 +283,9 @@ a{color:inherit}.container{width:min(1200px,calc(100% - 72px));margin-inline:aut
 
     <section class="work-section" id="work">
       <div class="container">
-        <div class="section-top reveal"><div><div class="eyebrow"><span class="eyebrow-dot"></span> SELECTED CREATIONS</div><h2>Ideas, brought<br><span class="dim">to life.</span></h2></div><p>A glimpse into the kind of visual worlds we love to create. Replace these concept pieces with your own completed projects.</p></div>
+        <div class="section-top reveal"><div><div class="eyebrow"><span class="eyebrow-dot"></span> SELECTED CREATIONS</div><h2>Ideas, brought<br><span class="dim">to life.</span></h2></div><p>A selection of seven creative projects across video editing, UI/UX, graphic design and visual storytelling.</p></div>
         <div class="work-filters reveal" role="group" aria-label="Filter projects">
-          <button class="filter active" data-filter="all">All work <span>04</span></button>
+          <button class="filter active" data-filter="all">All work <span>07</span></button>
           <button class="filter" data-filter="branding">Branding</button>
           <button class="filter" data-filter="graphic">Graphic</button>
           <button class="filter" data-filter="motion">Motion</button>
@@ -328,14 +328,8 @@ Designed a modern and user-friendly travel experience, making it easier to explo
             <div class="project-art art-photo"><div class="art-topline">IMAGE STUDY / 007</div><div class="photo-sun"></div><div class="photo-frame"><span>FRAME<br>YOUR<br><i>WORLD.</i></span><b>CAPTURE THE FEELING / 07</b></div></div>
             <div class="project-info"><div><span>Digitel Printing</span><h3>Life Lab Banner</h3></div><b>07 ↗</b></div>
           </article>
-
-          <article class="project reveal" data-category="ai">
-            <div class="project-art art-photo"><div class="art-topline">IMAGE STUDY / 008</div><div class="photo-sun"></div><div class="photo-frame"><span>FRAME<br>YOUR<br><i>WORLD.</i></span><b>CAPTURE THE FEELING / 08</b></div></div>
-            <div class="project-info"><div><span>AI Video Edit</span><h3>APECK Academy </h3></div><b>08 ↗</b></div>
-          </article>
-
         </div>
-        <p class="portfolio-note"><span>✳</span> These are original portfolio concept visuals.</p>
+        <p class="portfolio-note"><span>✳</span> Seven selected projects from the Dream Dots creative portfolio.</p>
       </div>
     </section>
 
@@ -361,7 +355,7 @@ Designed a modern and user-friendly travel experience, making it easier to explo
           <label class="sr-only" for="projectMessage">Tell us about your project</label><textarea id="projectMessage" name="message" rows="3" placeholder="Tell us a little about your project..." required></textarea>
           <button class="btn btn-dark" type="submit">Send an enquiry <span>↗</span></button>
         </form>
-        <small class="form-note">Your email app will open with your enquiry ready to send. Set your studio email in <b>config.js</b>.</small>
+        <small class="form-note">Your email app will open with your enquiry ready to send. Your enquiry will open in your default email application.</small>
       </div>
     </section>
   </main>
@@ -371,18 +365,35 @@ Designed a modern and user-friendly travel experience, making it easier to explo
     <p>Ideas deserve to be seen.</p><a class="back-top" href="#home">BACK TO TOP ↑</a>
   </div><div class="container footer-bottom"><span>© <span id="year"></span> DREAM DOTS®. ALL RIGHTS RESERVED.</span><span>MADE WITH CURIOSITY & INTENTION.</span></div></footer>
   <script>
-    // WEBSITE SETTINGS: change your email and image filenames here.
+    // WEBSITE SETTINGS — keep these paths matched to your GitHub assets folder.
     window.SITE = {
-      email: "sirajsiyas2004@gmail.com", logo: "", invertLogo: false,
-      hero: "", about: "", work1: "", work2: "", work3: "",
-      work4: "", work5: "", work6: "",
-      title1: "Brand worlds", title2: "Stories in motion",
-      title3: "Digital experiences", title4: "Visual moments"
+      email: "sirajsiyas2004@gmail.com",
+      logo: "assets/dreamdots-mark.png",
+      invertLogo: false,
+
+      hero: "assets/hero.jpg",
+      about: "assets/about.jpg",
+
+      work1: "assets/work1.jpeg",
+      work2: "assets/work2.mp4",
+      work3: "assets/work3.jpg",
+      work4: "assets/work4.jpg",
+      work5: "assets/work5.jpg",
+      work6: "assets/work6.jpg",
+      work7: "assets/work7.jpg",
+
+      title1: "Brand worlds",
+      title2: "Valentine’s Day – Video Editing",
+      title3: "Visit LK – UI/UX Design",
+      title4: "Creative photo album design",
+      title5: "MNM Sticker Shop",
+      title6: "FZ College",
+      title7: "Life Lab Banner"
     };
   </script>
   <script>
 // Dream Dots website interactions
-// Set your email in config.js
+// Contact form email is configured in window.SITE above.
 const DREAM_DOTS_EMAIL = (window.SITE && window.SITE.email) || "sirajsiyas2004@gmail.com";
 
 const menuToggle = document.getElementById("menuToggle");
@@ -466,7 +477,7 @@ document.getElementById("contactForm").addEventListener("submit", event => {
     el.src = src; el.className = "user-media";
     return el;
   };
-  // Finds your file in assets/ by its name (hero.jpg, work1.mp4 and so on).
+  // Loads the exact media paths configured above from the assets/ folder.
   // A file name typed in config.js is used first. If nothing is found, the artwork stays.
   const images = ["jpg", "jpeg", "png", "webp", "gif", "svg"];
   const find = (slot, types, done) => {
